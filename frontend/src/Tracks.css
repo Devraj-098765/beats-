@@ -1,0 +1,73 @@
+.tracks { background:#0c0c0d; color:#eaeaf0; min-height:100vh; }
+.tracks-main { padding: 1rem 0 3rem; }
+.tracks-container { max-width: 1200px; margin:0 auto; padding: 0 1rem; }
+
+.tracks-head { display:flex; align-items:center; justify-content:space-between; margin: .5rem 0 1.5rem; }
+.tracks-head h1 { margin:0; font-size:34px; letter-spacing:.01em; }
+.tracks-stats { color:#bdbdd0; font-size:.95rem; }
+
+.tracks-genres { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom: 1.5rem; }
+.tracks-genre-btn { background:#15151a; border:1px solid #262630; color:#ddd; padding:.5rem .9rem; border-radius:999px; cursor:pointer; transition:all .2s; }
+.tracks-genre-btn:hover { background:#1a1a20; border-color:#2f2f3a; }
+.tracks-genre-btn.is-active { background:#2f67ff; border-color:#2f67ff; color:#fff; }
+
+.tracks-filters { display:flex; flex-direction:column; gap: 1rem; margin-bottom: 1.5rem; }
+.tracks-search { display:flex; align-items:center; background:#121217; border:1px solid #1f1f26; border-radius:999px; padding:.65rem 1rem; max-width: 500px; }
+.tracks-search__icon { opacity:.9; margin-right:.5rem; }
+.tracks-search__input { background:transparent; border:none; outline:none; color:#eee; width:100%; font-size:.95rem; }
+.tracks-search__input::placeholder { color:#6a6a7a; }
+
+.tracks-filter-group { display:flex; gap:.6rem; flex-wrap:wrap; }
+.tracks-filter-select { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+.tracks-filter-btn { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+
+.tracks-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:1.25rem; }
+.tracks-item { background:#121217; border:1px solid #1e1e26; border-radius:16px; padding:.6rem; display:flex; flex-direction:column; transition:all .2s; }
+.tracks-item:hover { border-color:#2a2a34; transform:translateY(-2px); }
+.tracks-thumb { position:relative; border-radius:12px; overflow:hidden; display:block; aspect-ratio: 1 / 1; }
+.tracks-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.tracks-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .2s; pointer-events:none; }
+.tracks-thumb:hover .tracks-play { opacity:1; }
+.tracks-play svg { filter:drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
+
+.tracks-info { padding:.6rem .25rem 0; display:flex; flex-direction:column; gap:.4rem; }
+.tracks-item__title { margin:0; font-size: 17px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tracks-item__by { color:#bdbdd0; font-size:.95rem; }
+.tracks-item__meta { display:flex; gap:.5rem; flex-wrap:wrap; margin:.3rem 0; }
+.tracks-meta-tag { background:#0f0f13; color:#aaa; padding:.25rem .5rem; border-radius:6px; font-size:.8rem; }
+.tracks-item__footer { display:flex; align-items:center; gap:.75rem; margin-top:.4rem; }
+.tracks-price { flex:1; background:#0c0c0d; color:#fff; border:1px solid #2a2a34; border-radius:10px; padding:.55rem .9rem; font-weight:600; cursor:pointer; transition:all .2s; }
+.tracks-price:hover { background:#17171d; border-color:#363642; }
+.tracks-item__actions { display:flex; gap:.5rem; }
+.tracks-favorite, .tracks-cart, .tracks-download { background:transparent; border:1px solid #2a2a2e; border-radius:8px; padding:.5rem; color:#bdbdd0; cursor:pointer; transition:all .2s; width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+.tracks-favorite:hover, .tracks-cart:hover, .tracks-download:hover { border-color:#363642; color:#fff; background:#1a1a20; }
+.tracks-favorite.is-favorite { border-color:#ef4444; color:#ef4444; background:#1a1a1e; }
+.tracks-favorite.is-favorite:hover { border-color:#ff6666; color:#ff6666; }
+.tracks-cart.in-cart { border-color:#2f67ff; color:#2f67ff; background:#1a1a1e; }
+.tracks-download.is-purchased { border-color:#10b981; color:#10b981; background:#1a1a1e; }
+.tracks-download.is-purchased:hover { border-color:#34d399; color:#34d399; }
+.tracks-download:not(.is-purchased):hover { border-color:#363642; color:#6a6a7a; opacity:0.6; }
+
+@media (max-width: 900px) {
+  .tracks-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; }
+  .tracks-head { flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .tracks-filter-group { flex-direction:column; }
+  .tracks-filter-select, .tracks-filter-btn { width:100%; }
+}
+
+@media (max-width: 768px) {
+  .tracks-head h1 { font-size:28px; }
+  .tracks-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .tracks-item__footer { flex-wrap:wrap; }
+}
+
+@media (max-width: 480px) {
+  .tracks-main { padding:.5rem 0 2rem; }
+  .tracks-container { padding:0 .75rem; }
+  .tracks-head h1 { font-size:24px; }
+  .tracks-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:.75rem; }
+  .tracks-item { padding:.5rem; }
+  .tracks-item__actions { flex-wrap:wrap; }
+  .tracks-item__actions > * { width:calc(33.333% - .33rem); min-width:40px; }
+}
+

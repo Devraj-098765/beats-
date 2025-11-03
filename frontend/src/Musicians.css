@@ -1,0 +1,233 @@
+.musicians { background:#0c0c0d; color:#eaeaf0; min-height:100vh; }
+.musicians-main { padding: 1rem 0 3rem; }
+.musicians-container { max-width: 1200px; margin:0 auto; padding: 0 1rem; }
+
+.musicians-head { display:flex; align-items:flex-start; justify-content:space-between; margin: .5rem 0 1.5rem; gap: 1rem; }
+.musicians-head h1 { margin:0 0 .3rem; font-size:34px; letter-spacing:.01em; }
+.musicians-subtitle { margin:0; color:#bdbdd0; font-size:.95rem; }
+.musicians-stats { color:#bdbdd0; font-size:.95rem; white-space:nowrap; }
+
+.musicians-roles { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom: 1.5rem; }
+.musicians-role-btn { background:#15151a; border:1px solid #262630; color:#ddd; padding:.5rem .9rem; border-radius:999px; cursor:pointer; transition:all .2s; }
+.musicians-role-btn:hover { background:#1a1a20; border-color:#2f2f3a; }
+.musicians-role-btn.is-active { background:#2f67ff; border-color:#2f67ff; color:#fff; }
+
+.musicians-filters { display:flex; flex-direction:column; gap: 1rem; margin-bottom: 1.5rem; }
+.musicians-search { display:flex; align-items:center; background:#121217; border:1px solid #1f1f26; border-radius:999px; padding:.65rem 1rem; max-width: 500px; }
+.musicians-search__icon { opacity:.9; margin-right:.5rem; }
+.musicians-search__input { background:transparent; border:none; outline:none; color:#eee; width:100%; font-size:.95rem; }
+.musicians-search__input::placeholder { color:#6a6a7a; }
+
+.musicians-filter-group { display:flex; gap:.6rem; flex-wrap:wrap; }
+.musicians-filter-select { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+.musicians-filter-btn { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+
+.musicians-grid { display:grid; gap:1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.musicians-item { background:#121217; border:1px solid #1e1e26; border-radius:16px; padding:1.25rem; display:flex; flex-direction:column; align-items:center; text-align:center; transition:all .2s; }
+.musicians-item:hover { border-color:#2a2a34; transform:translateY(-2px); }
+
+.musicians-avatar { position:relative; margin-bottom:.8rem; }
+.musicians-avatar img { width:100px; height:100px; border-radius:50%; object-fit:cover; display:block; border:3px solid #2f67ff; }
+.musicians-status { position:absolute; bottom:4px; right:4px; width:16px; height:16px; background:#10b981; border:2px solid #0c0c0d; border-radius:50%; }
+
+.musicians-info { width:100%; display:flex; flex-direction:column; gap:.5rem; }
+.musicians-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.2rem; }
+.musicians-name { margin:0; font-size: 20px; font-weight:800; letter-spacing:.02em; }
+.musicians-rating { display:flex; align-items:center; gap:.3rem; background:#0f0f13; padding:.25rem .5rem; border-radius:8px; font-size:.85rem; }
+.musicians-star { font-size:.9rem; }
+.musicians-role { color:#bdbdd0; font-size:.95rem; font-weight:600; margin-bottom:.2rem; }
+.musicians-location { color:#9a9aac; font-size:.85rem; margin-bottom:.6rem; }
+
+.musicians-genres { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center; margin-bottom:.8rem; }
+.musicians-genre-tag { background:#0f0f13; color:#aaa; padding:.25rem .5rem; border-radius:6px; font-size:.75rem; }
+
+.musicians-stats-row { display:flex; gap:1.5rem; justify-content:center; padding:.8rem 0; margin:.6rem 0; border-top:1px solid #1e1e26; border-bottom:1px solid #1e1e26; }
+.musicians-stat { display:flex; flex-direction:column; align-items:center; }
+.musicians-stat-value { font-size:18px; font-weight:700; color:#fff; }
+.musicians-stat-label { font-size:.8rem; color:#9a9aac; margin-top:.2rem; }
+
+.musicians-footer { display:flex; align-items:center; justify-content:space-between; margin-top:.4rem; padding-top:.8rem; border-top:1px solid #1e1e26; }
+.musicians-price { color:#fff; font-weight:600; font-size:1rem; }
+.musicians-hire-btn { background:#2f67ff; color:#fff; border:none; border-radius:10px; padding:.6rem 1.2rem; font-weight:700; cursor:pointer; transition:all .2s; }
+.musicians-hire-btn:hover { background:#2563eb; transform:scale(1.05); }
+
+.musicians-bio {
+  color: #bdbdd0;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.musicians-loading,
+.musicians-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #bdbdd0;
+  font-size: 1.1rem;
+}
+
+/* Hire Modal Styles */
+.hire-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.hire-modal {
+  background: #1a1a1b;
+  border: 1px solid #2a2a2b;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.hire-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #2a2a2b;
+}
+
+.hire-modal-header h2 {
+  margin: 0;
+  color: #eaeaf0;
+  font-size: 1.5rem;
+}
+
+.hire-modal-close {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.hire-modal-close:hover {
+  background: #2a2a2b;
+  color: #eaeaf0;
+}
+
+.hire-modal-body {
+  padding: 1.5rem;
+}
+
+.hire-form-group {
+  margin-bottom: 1.5rem;
+}
+
+.hire-form-group label {
+  display: block;
+  color: #d4d4d8;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.hire-form-group input,
+.hire-form-group textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background: #0c0c0d;
+  border: 1px solid #2a2a2b;
+  border-radius: 8px;
+  color: #eaeaf0;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.hire-form-group input:focus,
+.hire-form-group textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.hire-form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.hire-modal-footer {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border-top: 1px solid #2a2a2b;
+  justify-content: flex-end;
+}
+
+.hire-btn-cancel,
+.hire-btn-submit {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hire-btn-cancel {
+  background: #2a2a2b;
+  color: #eaeaf0;
+}
+
+.hire-btn-cancel:hover {
+  background: #3a3a3b;
+}
+
+.hire-btn-submit {
+  background: #6366f1;
+  color: white;
+}
+
+.hire-btn-submit:hover {
+  background: #4f46e5;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .musicians-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:1rem; }
+  .musicians-head { flex-direction:column; }
+  .musicians-filter-group { flex-direction:column; }
+  .musicians-filter-select, .musicians-filter-btn { width:100%; }
+  .musicians-item { padding:1rem; }
+  .musicians-avatar img { width:80px; height:80px; }
+}
+
+@media (max-width: 768px) {
+  .musicians-head h1 { font-size:28px; }
+  .musicians-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .musicians-stats-row { gap:1rem; }
+}
+
+@media (max-width: 480px) {
+  .musicians-main { padding:.5rem 0 2rem; }
+  .musicians-container { padding:0 .75rem; }
+  .musicians-head h1 { font-size:24px; }
+  .musicians-grid { grid-template-columns: 1fr; gap:.75rem; }
+  .musicians-footer { flex-direction:column; gap:.75rem; align-items:stretch; }
+  .musicians-hire-btn { width:100%; }
+}
+

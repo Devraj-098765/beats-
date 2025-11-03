@@ -1,0 +1,65 @@
+.soundkits { background:#0c0c0d; color:#eaeaf0; min-height:100vh; }
+.soundkits-main { padding: 1rem 0 3rem; }
+.soundkits-container { max-width: 1200px; margin:0 auto; padding: 0 1rem; }
+
+.soundkits-head { display:flex; align-items:center; justify-content:space-between; margin: .5rem 0 1.5rem; }
+.soundkits-head h1 { margin:0; font-size:34px; letter-spacing:.01em; }
+.soundkits-stats { color:#bdbdd0; font-size:.95rem; }
+
+.soundkits-categories { display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom: 1.5rem; }
+.soundkits-category-btn { background:#15151a; border:1px solid #262630; color:#ddd; padding:.5rem .9rem; border-radius:999px; cursor:pointer; transition:all .2s; }
+.soundkits-category-btn:hover { background:#1a1a20; border-color:#2f2f3a; }
+.soundkits-category-btn.is-active { background:#2f67ff; border-color:#2f67ff; color:#fff; }
+
+.soundkits-filters { display:flex; flex-direction:column; gap: 1rem; margin-bottom: 1.5rem; }
+.soundkits-search { display:flex; align-items:center; background:#121217; border:1px solid #1f1f26; border-radius:999px; padding:.65rem 1rem; max-width: 500px; }
+.soundkits-search__icon { opacity:.9; margin-right:.5rem; }
+.soundkits-search__input { background:transparent; border:none; outline:none; color:#eee; width:100%; font-size:.95rem; }
+.soundkits-search__input::placeholder { color:#6a6a7a; }
+
+.soundkits-filter-group { display:flex; gap:.6rem; flex-wrap:wrap; }
+.soundkits-filter-select { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+.soundkits-filter-btn { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.6rem .8rem; cursor:pointer; font-size:.9rem; }
+
+.soundkits-grid { display:grid; gap:1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.soundkits-item { background:#121217; border:1px solid #1e1e26; border-radius:16px; padding:.6rem; display:flex; flex-direction:column; transition:all .2s; }
+.soundkits-item:hover { border-color:#2a2a34; transform:translateY(-2px); }
+.soundkits-thumb { position:relative; border-radius:12px; overflow:hidden; display:block; aspect-ratio: 1 / 1; }
+.soundkits-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.soundkits-badge { position:absolute; top:10px; right:10px; }
+.soundkits-badge__format { background:rgba(0,0,0,0.75); color:#fff; padding:.3rem .6rem; border-radius:8px; font-size:.75rem; font-weight:700; backdrop-filter:blur(8px); }
+
+.soundkits-info { padding:.6rem .25rem 0; display:flex; flex-direction:column; gap:.4rem; }
+.soundkits-item__title { margin:0; font-size: 17px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.soundkits-item__by { color:#bdbdd0; font-size:.95rem; }
+.soundkits-item__meta { display:flex; gap:.5rem; flex-wrap:wrap; margin:.3rem 0; }
+.soundkits-meta-tag { background:#0f0f13; color:#aaa; padding:.25rem .5rem; border-radius:6px; font-size:.8rem; }
+.soundkits-item__footer { display:flex; align-items:center; gap:.75rem; margin-top:.4rem; }
+.soundkits-price { flex:1; background:#0c0c0d; color:#fff; border:1px solid #2a2a34; border-radius:10px; padding:.55rem .9rem; font-weight:600; cursor:pointer; transition:all .2s; }
+.soundkits-price:hover { background:#17171d; border-color:#363642; }
+.soundkits-item__actions { display:flex; gap:.5rem; }
+.soundkits-cart, .soundkits-download { background:transparent; border:1px solid #2a2a2e; border-radius:8px; padding:.5rem; color:#bdbdd0; cursor:pointer; transition:all .2s; width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+.soundkits-cart:hover, .soundkits-download:hover { border-color:#363642; color:#fff; background:#1a1a20; }
+.soundkits-cart.in-cart { border-color:#2f67ff; color:#2f67ff; background:#1a1a1e; }
+.soundkits-download:hover { border-color:#10b981; color:#10b981; }
+
+@media (max-width: 900px) {
+  .soundkits-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; }
+  .soundkits-head { flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .soundkits-filter-group { flex-direction:column; }
+  .soundkits-filter-select, .soundkits-filter-btn { width:100%; }
+}
+
+@media (max-width: 768px) {
+  .soundkits-head h1 { font-size:28px; }
+  .soundkits-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .soundkits-item__footer { flex-wrap:wrap; }
+}
+
+@media (max-width: 480px) {
+  .soundkits-main { padding:.5rem 0 2rem; }
+  .soundkits-container { padding:0 .75rem; }
+  .soundkits-head h1 { font-size:24px; }
+  .soundkits-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:.75rem; }
+}
+

@@ -1,0 +1,182 @@
+.download-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10000;
+  animation: fadeIn 0.2s;
+}
+
+.download-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #121217;
+  border: 1px solid #1e1e26;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 450px;
+  z-index: 10001;
+  animation: slideDown 0.3s;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.download-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #1e1e26;
+}
+
+.download-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.download-modal-close {
+  background: none;
+  border: none;
+  color: #bdbdd0;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.download-modal-close:hover {
+  background: #1a1a1e;
+  color: #fff;
+}
+
+.download-modal-body {
+  padding: 1.5rem;
+}
+
+.download-modal-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #1e1e26;
+}
+
+.download-modal-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.download-modal-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.download-modal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-modal-by {
+  font-size: 0.85rem;
+  color: #9a9aac;
+}
+
+.download-modal-formats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.download-modal-format-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #16161a;
+  border: 1px solid #2a2a2e;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #fff;
+}
+
+.download-modal-format-btn:hover {
+  background: #1a1a20;
+  border-color: #363642;
+  transform: translateX(4px);
+}
+
+.download-modal-format-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.download-modal-format-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.download-modal-format-desc {
+  font-size: 0.85rem;
+  color: #9a9aac;
+}
+
+.download-modal-format-btn svg {
+  color: #bdbdd0;
+  transition: color 0.2s;
+}
+
+.download-modal-format-btn:hover svg {
+  color: #10b981;
+}
+
+@media (max-width: 600px) {
+  .download-modal {
+    width: 95%;
+    max-width: none;
+  }
+  
+  .download-modal-header,
+  .download-modal-body {
+    padding: 1rem;
+  }
+}
+

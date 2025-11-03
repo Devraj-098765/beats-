@@ -1,0 +1,63 @@
+.col { background:#0c0c0d; color:#eaeaf0; min-height:100vh; }
+.col-main { padding: 1rem 0 3rem; }
+.col-container { max-width: 1200px; margin:0 auto; padding: 0 1rem; }
+.col-head { display:flex; align-items:center; justify-content:space-between; margin: .5rem 0 1rem; }
+.col-head h1 { margin:0; font-size:34px; letter-spacing:.01em; }
+.col-hide { background:#17171b; color:#fff; border:1px solid #23232a; border-radius:12px; padding:.6rem .9rem; }
+
+.col-circles { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; padding: .5rem 0 1rem; }
+.col-circle { display:flex; flex-direction:column; align-items:center; gap:.6rem; background:#101014; border:1px solid #1f1f26; border-radius:14px; padding:1rem; text-decoration:none; color:inherit; }
+.col-circle.is-active { outline:2px solid #2f67ff; }
+.col-circle__img { width:140px; height:140px; border-radius:50%; background-size:cover; background-position:center; filter: saturate(.85) brightness(.9); box-shadow: inset 0 0 0 6px rgba(255,255,255,.06); }
+.col-circle__title { font-weight:800; }
+
+.col-tags { display:flex; flex-direction:column; gap:.7rem; margin-top:.5rem; }
+.col-search { display:flex; align-items:center; background:#121217; border:1px solid #1f1f26; border-radius:999px; padding:.55rem .9rem; max-width: 320px; }
+.col-search__icon { opacity:.9; margin-right:.4rem; }
+.col-search__input { background:transparent; border:none; outline:none; color:#eee; width:100%; }
+.col-chiprow { display:flex; gap:.6rem; flex-wrap:wrap; }
+.col-chip { background:#15151a; border:1px solid #262630; color:#ddd; padding:.4rem .7rem; border-radius:999px; text-decoration:none; }
+
+.col-filters { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin-top: .8rem; }
+.col-filter { background:#131318; color:#eaeaf0; border:1px solid #22222a; border-radius:10px; padding:.55rem .7rem; }
+.col-cta { margin-left:auto; display:flex; gap:.4rem; }
+.col-fav, .col-layout, .col-refresh { background:#17171b; color:#fff; border:1px solid #23232a; border-radius:10px; padding:.55rem .7rem; }
+.col-refresh { background:#2f67ff; border-color:#2f67ff; }
+
+.col-grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:1rem; margin-top:1rem; }
+.col-item { background:#121217; border:1px solid #202028; border-radius:14px; padding:.6rem; display:flex; flex-direction:column; }
+.col-thumb { border-radius:12px; overflow:hidden; display:block; }
+.col-thumb img { width:100%; height:220px; object-fit:cover; display:block; }
+.col-item__title { margin:.6rem .25rem .2rem; font-size: 16px; }
+.col-item__meta { color:#bdbdd0; margin: 0 .25rem .4rem; font-size:.95rem; }
+.col-item__footer { display:flex; align-items:center; gap:.75rem; margin-top:.4rem; padding:0 .25rem; }
+.col-price { flex:1; background:#0c0c0d; color:#fff; border:1px solid #2a2a34; border-radius:10px; padding:.55rem .8rem; font-weight:600; cursor:pointer; transition:all .2s; }
+.col-price:hover { background:#17171d; border-color:#363642; }
+.col-cart { background:transparent; border:1px solid #2a2a2e; border-radius:8px; padding:.5rem; color:#bdbdd0; cursor:pointer; transition:all .2s; width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+.col-cart:hover { border-color:#363642; color:#fff; background:#1a1a20; }
+.col-cart.in-cart { border-color:#2f67ff; color:#2f67ff; background:#1a1a1e; }
+
+@media (max-width: 900px) {
+  .col-circles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .col-head { flex-direction:column; align-items:flex-start; gap:.5rem; }
+  .col-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:1rem; }
+}
+
+@media (max-width: 768px) {
+  .col-head h1 { font-size:28px; }
+  .col-circles { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap:.75rem; }
+  .col-circle__img { width:100px; height:100px; }
+  .col-filters { flex-direction:column; align-items:stretch; }
+  .col-cta { margin-left:0; width:100%; }
+  .col-cta > * { flex:1; }
+}
+
+@media (max-width: 480px) {
+  .col-main { padding:.5rem 0 2rem; }
+  .col-container { padding:0 .75rem; }
+  .col-head h1 { font-size:24px; }
+  .col-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:.75rem; }
+  .col-item__footer { flex-wrap:wrap; }
+}
+
+
